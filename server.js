@@ -6,7 +6,7 @@ const cors = require('cors');
 
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.use(cors({
   origin: 'http://localhost:4200',
   credentials: true
@@ -21,7 +21,7 @@ app.use('/entry', entryRoutes);
 const authRouter = require('./routes/auth');
 app.use('/auth', authRouter);
 
-mongoose.connect('mongodb+srv://dbUser:journal456@journal.iba5pu7.mongodb.net', { dbName: 'members' });
+mongoose.connect(process.env.DB_CONNECTION, { dbName: process.env.DATABASE });
 const db = mongoose.connection;
 db.on('error', err => {
   console.log(err);
